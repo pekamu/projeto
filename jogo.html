@@ -20,11 +20,13 @@
   <main>
     <h1>Hora de jogar!</h1>
 
-    <div class="tela">
+    <div class="tela" id="areaJogo">
       <!-- COLOQUE AQUI O JOGO: use este canvas (id="gameCanvas") -->
       <canvas id="gameCanvas" width="960" height="540" tabindex="0">
         Seu navegador não suporta o elemento canvas.
       </canvas>
+      <button type="button" id="btnEntrar">Tela cheia</button>
+      <button type="button" id="btnSair">Sair</button>
     </div>
     <p class="dica">Clique na tela do jogo antes de começar. É preciso teclado e mouse.</p>
 
@@ -76,6 +78,19 @@
         e.preventDefault();
       }
     });
+
+    const areaJogo = document.getElementById("areaJogo");
+
+    document.getElementById("btnEntrar").addEventListener("click", () => {
+      areaJogo.requestFullscreen();
+      tela.focus();
+    });
+
+    document.getElementById("btnSair").addEventListener("click", () => {
+      document.exitFullscreen();
+      tela.focus();
+    });
+    
   </script>
 
   <!-- Adicione aqui o script do jogo, por exemplo: -->
